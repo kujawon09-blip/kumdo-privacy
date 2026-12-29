@@ -1446,6 +1446,210 @@ button { font: inherit; }
 }
 
 /* ------------------------------------------------------------
+   Upcoming (차기작 소개)
+   ------------------------------------------------------------ */
+.upcoming {
+  border-top: 1px solid rgba(232, 185, 82, 0.1);
+  background:
+    radial-gradient(ellipse 55% 60% at 88% 6%, rgba(232, 185, 82, 0.15), transparent 62%),
+    radial-gradient(ellipse 48% 55% at 6% 96%, rgba(47, 76, 160, 0.22), transparent 66%),
+    linear-gradient(180deg, #070b1a 0%, #0b1228 48%, #070b1a 100%);
+}
+.upcoming::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("pattern.svg") center / 72px 72px repeat;
+  opacity: 0.2;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  pointer-events: none;
+}
+.upcoming .container { position: relative; }
+.upcoming .section-desc strong { color: var(--gold-light); }
+.games__more {
+  margin: 26px 0 0;
+  text-align: center;
+}
+
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.upcoming-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.3vw, 28px) clamp(18px, 2.1vw, 26px) clamp(18px, 2.1vw, 24px);
+  border-radius: 22px;
+  border: 1px solid rgba(232, 185, 82, 0.24);
+  background:
+    radial-gradient(ellipse 70% 46% at 100% 0%, rgba(232, 185, 82, 0.14), transparent 68%),
+    linear-gradient(180deg, rgba(20, 30, 62, 0.94), rgba(9, 14, 32, 0.96));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+}
+.upcoming-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(232, 185, 82, 0.85), transparent);
+}
+.upcoming-card--new {
+  border-color: rgba(232, 185, 82, 0.5);
+  background:
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(232, 185, 82, 0.22), transparent 68%),
+    radial-gradient(ellipse 60% 45% at 0% 100%, rgba(200, 50, 43, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(24, 34, 68, 0.95), rgba(10, 15, 34, 0.96));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(232, 185, 82, 0.14), 0 0 34px rgba(232, 185, 82, 0.12);
+}
+
+.upcoming-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.upcoming-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cfd5e8;
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.upcoming-card__badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b95b8;
+  flex: none;
+}
+.upcoming-card__badge--concept {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #b9c0d6;
+}
+.upcoming-card__badge--concept::before { background: #6d7799; }
+.upcoming-card__badge--new {
+  border-color: rgba(255, 190, 140, 0.6);
+  background: linear-gradient(135deg, rgba(200, 50, 43, 0.9), rgba(150, 32, 28, 0.92));
+  color: #fff3dc;
+  box-shadow: 0 4px 14px rgba(200, 50, 43, 0.35);
+}
+.upcoming-card__badge--new::before { background: #ffd98a; box-shadow: 0 0 8px #ffd98a; }
+
+/* 한판! 무기대전 — 출시 예정일 강조 배지 */
+.upcoming-card__release {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f8dc86 0%, #dba63e 60%, #b47b22 100%);
+  color: #221503;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(217, 162, 58, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.upcoming-card__release b {
+  font-weight: 400;
+  color: #1d1102;
+}
+
+.upcoming-card__title {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.22;
+  color: #fff6dd;
+  letter-spacing: -0.005em;
+  word-break: keep-all;
+}
+.upcoming-card__title small {
+  margin-left: 6px;
+  font-family: var(--font-hanja);
+  font-size: 0.4em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.upcoming-card__tag {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #e3c98c;
+  letter-spacing: 0.02em;
+  word-break: keep-all;
+}
+.upcoming-card__desc {
+  margin: 0 0 12px;
+  color: #bcc3d8;
+  font-size: 14.5px;
+  line-height: 1.68;
+  word-break: keep-all;
+}
+.upcoming-card__desc strong { color: var(--gold-light); font-weight: 700; }
+.upcoming-card__extra {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(232, 185, 82, 0.28);
+  background: rgba(232, 185, 82, 0.06);
+  color: #e2d3ad;
+  font-size: 13.5px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.upcoming-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(232, 185, 82, 0.14);
+  list-style: none;
+}
+.upcoming-card__chips li {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d9deee;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.upcoming-card__chips b { color: var(--gold-light); font-weight: 600; }
+.br-wide { display: none; }
+
+/* ------------------------------------------------------------
    Contact
    ------------------------------------------------------------ */
 .contact {
@@ -1780,8 +1984,33 @@ button { font: inherit; }
   .hero__art figcaption { text-align: left; }
   .about__grid { grid-template-columns: minmax(0, 1fr); }
   .about__visual { max-width: 240px; }
-  .site-nav { display: none; }
-  .header-privacy { display: inline-flex; }
+  /* 모바일·태블릿: 헤더 2줄(브랜드·로고 다시보기 / 메뉴는 줄바꿈 정렬) */
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 60px;
+    padding: 8px clamp(12px, 3vw, 24px) 6px;
+    row-gap: 4px;
+  }
+  .brand { order: 1; }
+  .header-actions { order: 2; margin-left: auto; }
+  .site-nav {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(232, 185, 82, 0.14);
+  }
+  .site-nav a { padding: 5px 10px; font-size: 13px; }
+  .header-privacy { display: none; }
+  .upcoming-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+    margin-inline: auto;
+    gap: 14px;
+  }
   .game__split { grid-template-columns: minmax(0, 1fr); }
   .game__shots--teaser { justify-content: center; grid-template-columns: repeat(2, minmax(0, 200px)); }
   .game__media .gallery-title { margin-top: 4px; }
@@ -1808,7 +2037,8 @@ button { font: inherit; }
 
 @media (max-width: 480px) {
   .container { width: calc(100% - 32px); }
-  .site-header { height: 58px; padding: 0 14px; gap: 8px; }
+  .site-header { min-height: 56px; padding: 6px 14px 4px; gap: 2px 8px; }
+  .site-nav a { padding: 4px 8px; font-size: 12.5px; }
   .brand { gap: 8px; }
   .brand__seal { width: 28px; }
   .brand__hanja { font-size: 9.5px; letter-spacing: 0.2em; }
@@ -1847,6 +2077,15 @@ button { font: inherit; }
 /* ------------------------------------------------------------
    Reduced motion
    ------------------------------------------------------------ */
+/* 모바일 2줄 헤더에 맞춘 앵커 스크롤 여백 */
+@media (max-width: 900px) {
+  html { scroll-padding-top: 104px; }
+}
+
+@media (min-width: 901px) {
+  .br-wide { display: inline; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
