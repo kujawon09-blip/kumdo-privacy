@@ -921,6 +921,22 @@ button { font: inherit; }
   background: linear-gradient(90deg, rgba(232, 185, 82, 0.3), transparent);
 }
 
+/* 정통 검도 고증 갤러리 */
+.proof {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(232, 185, 82, 0.16);
+}
+.proof .gallery-title { margin-bottom: 8px; }
+.proof__desc {
+  margin: 0 0 18px;
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.game__shots--proof { margin-top: 0; }
+
 .game__shots {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 210px));
@@ -1048,6 +1064,12 @@ button { font: inherit; }
   overflow-wrap: anywhere;
 }
 .contact__mail:hover { color: #fff3cf; border-bottom-style: solid; }
+.contact__mails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
 .contact__cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .contact__note {
   margin: 16px 0 0;
