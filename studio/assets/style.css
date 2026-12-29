@@ -935,9 +935,20 @@ button { font: inherit; }
   font-size: 13.5px;
   line-height: 1.6;
 }
-.game__shots--proof { margin-top: 0; }
+.game__shots.game__shots--proof {
+  /* 5장 고증 도판: PC 5열 한 줄, 좌우 여백이 모자라면 flex 줄바꿈 + 가운데 정렬 */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0;
+}
+.game__shots--proof .shot {
+  flex: 0 0 calc((100% - 64px) / 5);
+  width: auto;
+  min-width: 0;
+}
 
-/* 9세법 & 필살 스킬 */
+/* 9가지 자세 & 필살 스킬 */
 [data-rps="rock"] { --rps: #e8b952; --rps-soft: rgba(232, 185, 82, 0.16); --rps-line: rgba(232, 185, 82, 0.5); }
 [data-rps="scissors"] { --rps: #ff9478; --rps-soft: rgba(255, 120, 96, 0.15); --rps-line: rgba(255, 148, 120, 0.5); }
 [data-rps="paper"] { --rps: #8fd8ff; --rps-soft: rgba(110, 190, 255, 0.15); --rps-line: rgba(143, 216, 255, 0.48); }
@@ -1642,11 +1653,13 @@ button { font: inherit; }
   .game__shots--teaser { justify-content: center; grid-template-columns: repeat(2, minmax(0, 200px)); }
   .game__media .gallery-title { margin-top: 4px; }
   .stance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game__shots--proof .shot { flex-basis: calc((100% - 32px) / 3); }
 }
 
 @media (max-width: 760px) {
   .principles { grid-template-columns: minmax(0, 1fr); }
   .game__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .game__shots--proof .shot { flex-basis: calc((100% - 12px) / 2); }
   .battle-rules { grid-template-columns: minmax(0, 1fr); }
   .battle-rules__item + .battle-rules__item {
     padding-left: 0;
@@ -1677,6 +1690,7 @@ button { font: inherit; }
   .game { border-radius: 20px; }
   .game__shots { gap: 10px; }
   .game__shots--teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game__shots--proof .shot { flex-basis: calc((100% - 10px) / 2); }
   .stance-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .stance-card { padding: 16px 14px 14px; }
   .battle-rules { padding: 14px 14px; }
