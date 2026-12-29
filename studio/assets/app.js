@@ -91,6 +91,12 @@
     if (!full) return;
     lbImg.src = full;
     lbImg.alt = img ? img.alt : cap;
+    lbImg.classList.remove("is-wide");
+    var thumb = new Image();
+    thumb.onload = function () {
+      if (lbImg.getAttribute("src") === full) lbImg.classList.toggle("is-wide", thumb.naturalWidth > thumb.naturalHeight);
+    };
+    thumb.src = full;
     lbCap.textContent = cap;
     lightbox.hidden = false;
     syncScrollLock();
@@ -165,8 +171,16 @@
     for (var k = 0; k < revealEls.length; k++) revealEls[k].classList.add("in-view");
   }
 
-  /* ---------------- Header state ---------------- */
+  /* ---------------- Header state + dynamic scroll offset ---------------- */
+  function syncHeaderHeight() {
+    if (!header) return;
+    var hh = Math.round(header.getBoundingClientRect().height);
+    if (hh > 0) document.documentElement.style.setProperty("--header-h", hh + "px");
+  }
   if (header) {
+    syncHeaderHeight();
+    window.addEventListener("resize", syncHeaderHeight);
+    if ("ResizeObserver" in window) new ResizeObserver(syncHeaderHeight).observe(header);
     var onScroll = function () {
       header.classList.toggle("is-scrolled", window.scrollY > 8);
     };
