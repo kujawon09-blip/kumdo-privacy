@@ -503,9 +503,9 @@ button { font: inherit; }
 
 /* reveal on scroll (only when JS is available) */
 .js .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 .js .reveal.in-view {
   opacity: 1;

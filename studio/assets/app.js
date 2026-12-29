@@ -155,9 +155,12 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0, rootMargin: "0px 0px 0px 0px" }
     );
-    for (var j = 0; j < revealEls.length; j++) io.observe(revealEls[j]);
+    for (var j = 0; j < revealEls.length; j++) {
+      revealEls[j].classList.add("in-view");
+      io.observe(revealEls[j]);
+    }
   } else {
     for (var k = 0; k < revealEls.length; k++) revealEls[k].classList.add("in-view");
   }
