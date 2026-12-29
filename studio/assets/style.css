@@ -937,6 +937,290 @@ button { font: inherit; }
 }
 .game__shots--proof { margin-top: 0; }
 
+/* 9세법 & 필살 스킬 */
+[data-rps="rock"] { --rps: #e8b952; --rps-soft: rgba(232, 185, 82, 0.16); --rps-line: rgba(232, 185, 82, 0.5); }
+[data-rps="scissors"] { --rps: #ff9478; --rps-soft: rgba(255, 120, 96, 0.15); --rps-line: rgba(255, 148, 120, 0.5); }
+[data-rps="paper"] { --rps: #8fd8ff; --rps-soft: rgba(110, 190, 255, 0.15); --rps-line: rgba(143, 216, 255, 0.48); }
+
+.skills-showcase {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(232, 185, 82, 0.16);
+}
+.skills-showcase .gallery-title { margin-bottom: 8px; }
+.skills-intro {
+  margin: 0 0 14px;
+  max-width: 76ch;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.skills-intro strong { color: var(--gold-light); font-weight: 700; }
+
+.rps-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.rps-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rps-line);
+  background: var(--rps-soft);
+  color: #d5d9ea;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.rps-chip b { color: #fff6dd; font-weight: 600; }
+
+.stance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stance-grid > li { display: flex; min-width: 0; }
+
+.stance-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 15px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 185, 82, 0.2);
+  background:
+    radial-gradient(ellipse 72% 52% at 100% 0%, var(--rps-soft), transparent 68%),
+    linear-gradient(180deg, rgba(20, 30, 62, 0.92), rgba(9, 14, 32, 0.94));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+}
+.stance-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rps), transparent);
+  opacity: 0.85;
+}
+.stance-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.stance-card__title { min-width: 0; }
+.stance-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.15;
+  color: #fff6dd;
+}
+.stance-card__sub {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.stance-card__unlock {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 185, 82, 0.24);
+  background: rgba(232, 185, 82, 0.06);
+  color: #c9a76a;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.rps-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rps-line);
+  background: var(--rps-soft);
+  color: #fff8e6;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.stance-card__skills {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-row {
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 8, 18, 0.42);
+}
+.sk-row__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+.sk-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 185, 82, 0.34);
+  background: rgba(232, 185, 82, 0.11);
+  color: #ffe0a0;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.sk-tag--2 { border-color: rgba(143, 216, 255, 0.34); background: rgba(143, 216, 255, 0.1); color: #bfe9ff; }
+.sk-tag--3 { border-color: rgba(255, 148, 120, 0.36); background: rgba(255, 148, 120, 0.1); color: #ffc9b9; }
+.sk-key { color: #7f88a8; font-size: 10.5px; line-height: 1.5; letter-spacing: 0.02em; }
+.sk-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #fff3d6;
+}
+.sk-desc {
+  margin: 4px 0 0;
+  color: #b9c0d6;
+  font-size: 12.5px;
+  line-height: 1.52;
+}
+
+.stance-card__legend {
+  margin-top: 10px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px dashed var(--rps-line);
+  background: linear-gradient(135deg, var(--rps-soft), rgba(232, 185, 82, 0.03));
+}
+.legend-tag {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  color: var(--rps);
+}
+.legend-name {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #fff3d6;
+}
+.legend-desc { margin: 4px 0 0; color: #c2c8dc; font-size: 12.5px; line-height: 1.5; }
+
+.battle-rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px 18px;
+  margin-top: 16px;
+  padding: 15px 17px;
+  border-radius: 15px;
+  border: 1px solid rgba(232, 185, 82, 0.26);
+  background:
+    radial-gradient(ellipse 55% 110% at 0% 0%, rgba(232, 185, 82, 0.11), transparent 65%),
+    linear-gradient(180deg, rgba(22, 33, 68, 0.82), rgba(11, 17, 38, 0.86));
+}
+.battle-rules__item { min-width: 0; }
+.battle-rules__item + .battle-rules__item {
+  padding-left: 18px;
+  border-left: 1px solid rgba(232, 185, 82, 0.16);
+}
+.battle-rules__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 7px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--gold-light);
+}
+.battle-rules__title span {
+  padding: 1px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(232, 185, 82, 0.34);
+  background: rgba(232, 185, 82, 0.1);
+  font-size: 11px;
+  line-height: 1.5;
+  color: #ffe0a0;
+}
+.battle-rules__list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.battle-rules__list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 7px;
+  color: #c6cce0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.battle-rules__list b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 13.5px;
+  color: #fff3d6;
+}
+.battle-rules__line {
+  margin: 0 0 3px;
+  color: #c6cce0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.battle-rules__line b { color: #fff3d6; font-weight: 700; }
+.battle-rules__note { margin: 5px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.skills-footnote {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.skills-footnote b { color: #d9c08b; font-weight: 600; }
+
 .game__shots {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 210px));
@@ -1357,11 +1641,19 @@ button { font: inherit; }
   .game__split { grid-template-columns: minmax(0, 1fr); }
   .game__shots--teaser { justify-content: center; grid-template-columns: repeat(2, minmax(0, 200px)); }
   .game__media .gallery-title { margin-top: 4px; }
+  .stance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
   .principles { grid-template-columns: minmax(0, 1fr); }
   .game__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .battle-rules { grid-template-columns: minmax(0, 1fr); }
+  .battle-rules__item + .battle-rules__item {
+    padding-left: 0;
+    padding-top: 13px;
+    border-left: 0;
+    border-top: 1px solid rgba(232, 185, 82, 0.16);
+  }
   .contact__card { grid-template-columns: minmax(0, 1fr); }
   .contact__cta { justify-content: flex-start; }
   .legal__toc ol { grid-template-columns: minmax(0, 1fr); }
@@ -1385,6 +1677,9 @@ button { font: inherit; }
   .game { border-radius: 20px; }
   .game__shots { gap: 10px; }
   .game__shots--teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stance-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .stance-card { padding: 16px 14px 14px; }
+  .battle-rules { padding: 14px 14px; }
   .shot { border-radius: 14px; }
   .shot__cap { font-size: 11px; padding: 22px 8px 7px; }
   .footer__top { flex-direction: column; align-items: flex-start; }

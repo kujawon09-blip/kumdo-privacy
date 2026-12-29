@@ -226,6 +226,322 @@
             </button>
           </div>
         </div>
+
+        <!-- 9세법 & 필살 스킬 (실제 게임 코드 기준 이름·수치) -->
+        <div class="skills-showcase" id="skills" aria-labelledby="skills-title">
+          <p class="gallery-title" id="skills-title">9세법 &amp; 필살 스킬</p>
+          <p class="skills-intro">
+            <strong>묵 ✊ · 찌 ✌️ · 빠 ✋ 3:3:3 상성</strong> — 묵 ✊ &gt; 찌 ✌️ &gt; 빠 ✋ &gt; 묵 ✊.
+            세법마다 <strong>SKILL 1</strong> 세법 스킬(O) · <strong>SKILL 2</strong> 추가 스킬(Q) · <strong>SKILL 3</strong> 궁극 스킬(R · 3단 해금)이 하나씩 붙고,
+            <strong>6단 전설 패시브</strong>까지 더해집니다. (스킬은 초단 승단 후 해금 · 연습 모드에서는 전면 개방)
+          </p>
+          <ul class="rps-legend" aria-label="묵·찌·빠 상성 3:3:3">
+            <li class="rps-chip" data-rps="rock"><b>✊ 묵</b><span>중단세 · 하단세 · 거합세</span></li>
+            <li class="rps-chip" data-rps="scissors"><b>✌️ 찌</b><span>좌상단 · 우상단 · 팔상세</span></li>
+            <li class="rps-chip" data-rps="paper"><b>✋ 빠</b><span>정이도 · 역이도 · 협상세</span></li>
+          </ul>
+
+          <ul class="stance-grid">
+            <li>
+              <article class="stance-card" data-rps="rock" data-stance="chudan">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">중단세</h4>
+                    <p class="stance-card__sub">표준형 · 균형잡힌 공수</p>
+                    <span class="stance-card__unlock">기본 지급</span>
+                  </div>
+                  <span class="rps-badge">✊ 묵</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">반월허리</b></div>
+                    <p class="sk-desc">상대 머리 공격을 받아치는 자동 반격 — 체력 10 · 3초 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">선풍검</b></div>
+                    <p class="sk-desc">1초 안 62px 이내로 들어가면 자동 발동 — 회전 칼빛으로 죽도를 떨어뜨려 경고 +1 · 체력 10 · 쿨 5초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">중단폭쇄</b></div>
+                    <p class="sk-desc">3초간 유효거리에서 자동 연타 — 실패 시 1초 넉백+무방비 · 체력 10 · 쿨 8초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">🏔️ 부동의 중심</b>
+                  <p class="legend-desc">체력 최대치 +10% · 맞을 때 경직 시간과 밀림 거리 20% 감소</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="rock" data-stance="gedan">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">하단세</h4>
+                    <p class="stance-card__sub">반격형 · 받아치기 역습</p>
+                    <span class="stance-card__unlock">기본 지급</span>
+                  </div>
+                  <span class="rps-badge">✊ 묵</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">환영섬격</b></div>
+                    <p class="sk-desc">상대 손목 공격을 흘려치며 받아치는 자동 반격 — 체력 10 · 3초 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">일성쌍참</b></div>
+                    <p class="sk-desc">유효거리 밖에서 자동 발동 — 빠르게 파고들어 손목 → 머리 2연타 · 체력 10 · 쿨 5초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">후퇴섬격</b></div>
+                    <p class="sk-desc">상시 패시브 — 퇴격 공격 성공률 상승 (상성 유리 ↑ · 불리 ↓)</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">🌊 명경지수</b>
+                  <p class="legend-desc">하단세 받아치기(환영섬격) 성공 시 체력 +5 회복 · 반격의 한판 판정 강화</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="scissors" data-stance="jodan_hidari">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">좌상단</h4>
+                    <p class="stance-card__sub">파워형 · 강력한 내려베기</p>
+                    <span class="stance-card__unlock">초단 해금</span>
+                  </div>
+                  <span class="rps-badge">✌️ 찌</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">강력한 한방(천격)</b></div>
+                    <p class="sk-desc">3초 안에 62px 이내로 다가가면 자동 발동 — 방어를 뚫고 죽도 파쇄 · 체력 15 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">천수반격</b></div>
+                    <p class="sk-desc">3초간 찌름·허리 공격을 자동 방어 후 머리로 반격 · 체력 10 · 쿨 7초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">천하위압</b></div>
+                    <p class="sk-desc">3초간 상대 방어력 -40% · 체력 10 · 쿨 11초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">👑 패왕의 위압</b>
+                  <p class="legend-desc">내 공격을 상대가 막아내기 어려워진다 (상시) · 한판이 3:0 치명타로 이어지기 쉬워진다</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="scissors" data-stance="jodan_migi">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">우상단</h4>
+                    <p class="stance-card__sub">파워형 · 묵직한 강타</p>
+                    <span class="stance-card__unlock">초단 3명</span>
+                  </div>
+                  <span class="rps-badge">✌️ 찌</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">강력한 한방(벽력참)</b></div>
+                    <p class="sk-desc">3초 안에 62px 이내로 다가가면 자동 발동 — 방어를 뚫고 죽도 파쇄 · 체력 15 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">뇌룡반격</b></div>
+                    <p class="sk-desc">3초간 손목·허리 공격을 자동 방어 후 머리로 반격 · 체력 10 · 쿨 7초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">살기방출</b></div>
+                    <p class="sk-desc">3초간 상대 방어력 -25% · 공격력 -25% · 체력 10 · 쿨 11초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">⚡ 일도양단</b>
+                  <p class="legend-desc">한 판마다 처음 들어가는 머리·손목 타격의 한판 판정 강화</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="paper" data-stance="nito_sei">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">정이도</h4>
+                    <p class="stance-card__sub">방어형 · 양검 철벽방어</p>
+                    <span class="stance-card__unlock">2단 해금</span>
+                  </div>
+                  <span class="rps-badge">✋ 빠</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">철벽진</b></div>
+                    <p class="sk-desc">4초간 찌름을 제외한 모든 공격을 확률로 자동 방어 · 체력 15 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">반천돌</b></div>
+                    <p class="sk-desc">상시 패시브 — 상대 찌름이 헛치거나 막히면 2.0초 스턴</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">쌍검봉쇄</b></div>
+                    <p class="sk-desc">3초간 상대 기본공격 봉쇄 · 체력 10 · 쿨 11초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">🛡️ 쌍검 수호</b>
+                  <p class="legend-desc">상대 공격이 한판으로 인정되기 어려워진다 (모든 공격 유형)</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="paper" data-stance="nito_gyaku">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">역이도</h4>
+                    <p class="stance-card__sub">방어형 · 무한 연속방어</p>
+                    <span class="stance-card__unlock">3단 해금</span>
+                  </div>
+                  <span class="rps-badge">✋ 빠</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">역천철벽</b></div>
+                    <p class="sk-desc">4초간 찌름을 제외한 모든 공격을 확률로 자동 방어 · 체력 15 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">쌍룡역습</b></div>
+                    <p class="sk-desc">상시 패시브 — 상대 찌름이 헛치거나 막히면 2.0초 스턴</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">쌍룡철벽</b></div>
+                    <p class="sk-desc">3초간 상대 스킬 봉쇄 · 체력 10 · 쿨 11초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">🌀 역류의 철벽</b>
+                  <p class="legend-desc">방어(막기·완벽 방어) 성공 시 O·Q·R 스킬의 남은 쿨타임 -0.7초</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="rock" data-stance="iai">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">거합세</h4>
+                    <p class="stance-card__sub">일격형 · 발도 필살일격</p>
+                    <span class="stance-card__unlock">4단 해금</span>
+                  </div>
+                  <span class="rps-badge">✊ 묵</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">발도 일섬</b></div>
+                    <p class="sk-desc">초고속 기습 허리 — 상대 방어 확률 ×0.40 · 갑상 풀림 · 체력 12 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">카운터 발도</b></div>
+                    <p class="sk-desc">3초간 머리·손목·허리 공격을 받아쳐 머리로 반격 (찌름 제외) · 체력 10 · 쿨 8초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">파죽일섬</b></div>
+                    <p class="sk-desc">일도로 상대 죽도 파괴(경고) · 체력 20 · 쿨 12초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">🌸 일격필살의 경지</b>
+                  <p class="legend-desc">상대 체력이 30% 이하일 때 모든 공격의 한판 판정 강화</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="scissors" data-stance="hasso">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">팔상세</h4>
+                    <p class="stance-card__sub">기습형 · 순간 선제공격</p>
+                    <span class="stance-card__unlock">5단 해금</span>
+                  </div>
+                  <span class="rps-badge">✌️ 찌</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">번개 내리베기</b></div>
+                    <p class="sk-desc">초고속 기습 머리 — 상대 방어 확률 ×0.35 · 체력 12 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">뇌광두</b></div>
+                    <p class="sk-desc">3초간 머리·손목 공격을 튕겨 올리고 즉시 머리로 반격 · 체력 10 · 쿨 7초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">섬뢰보</b></div>
+                    <p class="sk-desc">번개 돌진으로 초고속 접근 — 강하게 밀쳐내기(장외 경고 유도) · 체력 12 · 쿨 9초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">💨 신속 섬광</b>
+                  <p class="legend-desc">이동 속도 +10% · 회피 스탯 +8%</p>
+                </footer>
+              </article>
+            </li>
+            <li>
+              <article class="stance-card" data-rps="paper" data-stance="waki">
+                <header class="stance-card__head">
+                  <div class="stance-card__title">
+                    <h4 class="stance-card__name">협상세</h4>
+                    <p class="stance-card__sub">은신형 · 공격거리 은폐</p>
+                    <span class="stance-card__unlock">5단 2명</span>
+                  </div>
+                  <span class="rps-badge">✋ 빠</span>
+                </header>
+                <ul class="stance-card__skills">
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag">SKILL 1</span><span class="sk-key">O · 세법 스킬</span><b class="sk-name">무형거리</b></div>
+                    <p class="sk-desc">3초간 발밑 링·거리 표식 은신 — 상대가 헛치면 허리 반격 · 체력 10 · 쿨 10초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--2">SKILL 2</span><span class="sk-key">Q · 추가 스킬</span><b class="sk-name">반룡역자</b></div>
+                    <p class="sk-desc">긴 거리에서 튀어나오는 기습 찌름 — 호면 벗겨짐 또는 죽도 낙하(경고 +1) · 체력 12 · 쿨 7초</p>
+                  </li>
+                  <li class="sk-row">
+                    <div class="sk-row__top"><span class="sk-tag sk-tag--3">SKILL 3</span><span class="sk-key">R · 3단 스킬</span><b class="sk-name">비검</b></div>
+                    <p class="sk-desc">3초간 상대가 공격할 때마다 죽도 낙하(경고) 유도 · 체력 10 · 쿨 9초</p>
+                  </li>
+                </ul>
+                <footer class="stance-card__legend">
+                  <span class="legend-tag">🌟 6단 전설 패시브</span>
+                  <b class="legend-name">🌫️ 은형 귀신</b>
+                  <p class="legend-desc">공격 유효거리 기습 판정 강화 · 회피 성공 직후(0.8초) 반격의 한판 판정 강화</p>
+                </footer>
+              </article>
+            </li>
+          </ul>
+
+          <div class="battle-rules">
+            <section class="battle-rules__item" aria-labelledby="rule-body-title">
+              <h4 class="battle-rules__title" id="rule-body-title">💪 체형(BODY) 스킬 <span>P</span></h4>
+              <ul class="battle-rules__list">
+                <li><b>질풍 스텝</b> <span>BMI 21.0 미만 — 이동 ×1.32 · 회피 +20%</span></li>
+                <li><b>기세 확장</b> <span>BMI 21.0~26.0 — 거리 ×1.18 · 공격력 +18</span></li>
+                <li><b>대지 압박</b> <span>BMI 26.0 이상 — 이동 ×0.85 · 헛침/막힘 55px 넉백</span></li>
+              </ul>
+              <p class="battle-rules__note">3종 모두 체력 10 · 지속 3초 · 쿨 8초</p>
+            </section>
+            <section class="battle-rules__item" aria-labelledby="rule-combo-title">
+              <h4 class="battle-rules__title" id="rule-combo-title">🔥 기본 연타</h4>
+              <p class="battle-rules__line"><b>1타 체력 5 · 2연타 10 · 3연타 이상 15</b></p>
+              <p class="battle-rules__line">2연타 이상 빗맞힘·막힘 시 뒤로 밀림(넉백) + 짧은 경직(약 0.3초)</p>
+              <p class="battle-rules__note">5급~1급은 최대 2연격 · 초단 승단 후 3연격 해금</p>
+            </section>
+          </div>
+          <p class="skills-footnote">🌟 6단 전설 패시브는 해당 캐릭터 <b>6단+</b> · <b>연사 칭호</b> · <b>국가대표 선발전 이상 우승</b> 3조건을 모두 채우면 영구 해금(Lv.1~30 강화).</p>
+        </div>
       </article>
 
       <!-- 2. 한판! 무기대전 -->
