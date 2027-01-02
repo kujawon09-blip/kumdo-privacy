@@ -1724,6 +1724,23 @@ button { font: inherit; }
   line-height: 1.45;
 }
 .upcoming-card__chips b { color: var(--gold-light); font-weight: 600; }
+/* 한판! 무기대전 — 26종 캐릭터 보드 (탭하면 기존 라이트박스로 확대) */
+.upcoming-card__roster {
+  aspect-ratio: auto;
+  margin: 0 0 14px;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+.upcoming-card__roster img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+.upcoming-card__roster:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 185, 82, 0.62);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+}
 .br-wide { display: none; }
 
 /* ------------------------------------------------------------
